@@ -17,7 +17,7 @@ function setup(markup, page = "https://discord.com/channels/@me") {
     let prevented = false;
     const target = anchor?.firstElementChild || anchor || dom.window.document.body;
     const event = {
-      target, button: 0, isTrusted: true, defaultPrevented: false,
+      target, type, button: 0, isTrusted: true, defaultPrevented: false,
       composedPath: () => [target, anchor].filter(Boolean),
       stopImmediatePropagation: () => { stopped = true; },
       preventDefault: () => { prevented = true; },
@@ -44,6 +44,12 @@ for (const href of ["/channels/123/456", "https://discord.com/channels/@me", "ht
     assert.equal(anchor.rel, "");
   });
 }
+
+test("only middle-button auxclick bypasses confirmation and keeps native navigation", () => {
+  const { activate } = setup('<a href="https://example.com/">Link</a>');
+  assert.deepEqual(activate({ button: 2 }, "auxclick"), { stopped: false, prevented: false });
+  assert.deepEqual(activate({ button: 1 }, "auxclick"), { stopped: true, prevented: false });
+});
 
 test("ignores synthetic, canceled and right-click events", () => {
   const { activate } = setup('<a href="https://example.com/">Link</a>');
@@ -76,6 +82,7 @@ const downloadCases = [
 for (const markup of downloadCases) {
   test(`preserves download and dialog handlers: ${markup}`, () => {
     const { activate } = setup(markup);
+    assert.deepEqual(activate({ button: 1 }, "auxclick"), { stopped: false, prevented: false });
     assert.deepEqual(activate(), { stopped: false, prevented: false });
   });
 }

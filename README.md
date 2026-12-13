@@ -8,7 +8,7 @@ A small Chrome extension that opens ordinary external links from Discord web wit
 
 - Runs only on `https://discord.com/`, `https://ptb.discord.com/` and `https://canary.discord.com/`.
 - Uses one isolated content script. No background service, account token, network requests, telemetry, stored data or extension API permissions.
-- Stops Discord's click handlers for eligible HTTP(S) anchors and leaves Chrome's native navigation intact. The link's target and modifier keys retain their normal meaning. Adds `noopener` to handled links.
+- Stops Discord's left-click and middle-click handlers for eligible HTTP(S) anchors and leaves Chrome's native navigation intact. The link's target and modifier keys retain their normal meaning. Adds `noopener` to handled links.
 - Does not click confirmation buttons, change Discord settings, or bypass Chrome Safe Browsing or browser download warnings.
 - Leaves Discord links, attachment and media hosts, download controls, disabled controls, and existing dialogs alone. It does not modify right-click menus or synthetic clicks.
 
@@ -21,7 +21,7 @@ An opaque URL can return a file or redirect somewhere else; the extension does n
 1. Keep this folder in a stable location. Installing from a temporary folder will break when that folder is removed.
 2. Open `chrome://extensions` and enable **Developer mode**.
 3. Select **Load unpacked**, then select the `extension` directory containing `manifest.json`.
-4. Confirm **Discord Web Direct Links**, version **0.1.2**, is enabled with no reported errors.
+4. Confirm **Discord Web Direct Links**, version **0.1.3**, is enabled with no reported errors.
 5. Reload each open Discord tab. Loading or reloading an extension does not inject it into pages that were already open.
 
 No build or Node installation is required for unpacked use. Alternatively, install the identical `dist/discord-web-direct-links` directory produced by the build command.

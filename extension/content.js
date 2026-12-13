@@ -1,7 +1,8 @@
 (() => {
   "use strict";
   function handleClick(event) {
-    if (!event.isTrusted || event.defaultPrevented || event.button !== 0) return;
+    if (!event.isTrusted || event.defaultPrevented) return;
+    if (event.button !== (event.type === "auxclick" ? 1 : 0)) return;
     if (!(event.target instanceof Element)) return;
     const anchor = event.target.closest("a[href]");
     if (!(anchor instanceof HTMLAnchorElement)) return;
@@ -33,4 +34,5 @@
     event.stopImmediatePropagation();
   }
   window.addEventListener("click", handleClick, true);
+  window.addEventListener("auxclick", handleClick, true);
 })();

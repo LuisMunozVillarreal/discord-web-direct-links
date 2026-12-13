@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3
+
+- Let Chrome open eligible middle-clicked links in a new tab without Discord's confirmation.
+
 ## 0.1.2
 
 - Rename the extension to Discord Web Direct Links.
