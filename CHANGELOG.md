@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- Rename the extension to Discord Web Direct Links.
+
 ## 0.1.0
 
 - Skip Discord web's external-link confirmation for ordinary HTTP(S) links.

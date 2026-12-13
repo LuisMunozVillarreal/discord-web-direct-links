@@ -1,6 +1,6 @@
 {
-  "name": "discord-direct-links",
-  "version": "0.1.0",
+  "name": "discord-web-direct-links",
+  "version": "0.1.2",
   "private": true,
   "description": "Open ordinary external links directly from Discord web.",
   "license": "MIT",
