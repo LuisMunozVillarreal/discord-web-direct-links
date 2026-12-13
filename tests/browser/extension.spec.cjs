@@ -22,7 +22,7 @@ document.addEventListener('click', event => {
 </script></body></html>`;
 
 async function browserFixture(extension = true) {
-  const extensionPath = path.resolve("dist/discord-direct-links");
+  const extensionPath = path.resolve("dist/discord-web-direct-links");
   const context = await chromium.launchPersistentContext("", {
     channel: "chromium", headless: true,
     args: extension ? [

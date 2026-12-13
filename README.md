@@ -1,4 +1,4 @@
-# Discord Direct Links
+# Discord Web Direct Links
 
 A small Chrome extension that opens ordinary external links from Discord web without Discord's confirmation step.
 
@@ -21,10 +21,10 @@ An opaque URL can return a file or redirect somewhere else; the extension does n
 1. Keep this folder in a stable location. Installing from a temporary folder will break when that folder is removed.
 2. Open `chrome://extensions` and enable **Developer mode**.
 3. Select **Load unpacked**, then select the `extension` directory containing `manifest.json`.
-4. Confirm **Discord Direct Links**, version **0.1.0**, is enabled with no reported errors.
+4. Confirm **Discord Web Direct Links**, version **0.1.2**, is enabled with no reported errors.
 5. Reload each open Discord tab. Loading or reloading an extension does not inject it into pages that were already open.
 
-No build or Node installation is required for unpacked use. Alternatively, install the identical `dist/discord-direct-links` directory produced by the build command.
+No build or Node installation is required for unpacked use. Alternatively, install the identical `dist/discord-web-direct-links` directory produced by the build command.
 
 To update, replace the files, select **Reload** on the extension's card, verify its version, then reload Discord. To disable or uninstall, use the toggle or **Remove** on that card and reload Discord so any existing content script is removed.
 
@@ -60,6 +60,6 @@ Fixture tests do not substitute for this live check. Keep any real messages, acc
 
 ## Development
 
-Runtime source is in `extension/`. `scripts/build.cjs` copies only `manifest.json` and `content.js` into `dist/discord-direct-links`; it does not bundle development dependencies. Version tests keep the manifest, package, lockfile and changelog synchronized. Tests live in `tests/`.
+Runtime source is in `extension/`. `scripts/build.cjs` copies only `manifest.json` and `content.js` into `dist/discord-web-direct-links`; it does not bundle development dependencies. Version tests keep the manifest, package, lockfile and changelog synchronized. Tests live in `tests/`.
 
 Licensed under MIT. See [LICENSE](LICENSE).

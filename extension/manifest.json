@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Discord Direct Links",
-  "version": "0.1.0",
+  "name": "Discord Web Direct Links",
+  "version": "0.1.2",
   "description": "Skip Discord web's confirmation for ordinary external links. Leaves download controls alone.",
   "content_scripts": [{
     "matches": ["https://discord.com/*", "https://ptb.discord.com/*", "https://canary.discord.com/*"],
