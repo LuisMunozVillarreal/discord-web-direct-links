@@ -12,13 +12,15 @@ const fixture = `<!doctype html><html><body>
 <div id="notice" hidden>Fixture confirmation</div>
 <script>
 window.handled = [];
-document.addEventListener('click', event => {
+function confirmLink(event) {
   const anchor = event.target.closest('a');
   if (!anchor) return;
   event.preventDefault();
   window.handled.push(anchor.id);
   document.querySelector('#notice').hidden = false;
-});
+}
+document.addEventListener('click', confirmLink);
+document.addEventListener('auxclick', confirmLink);
 </script></body></html>`;
 
 async function browserFixture(extension = true) {
@@ -96,6 +98,7 @@ for (const method of ["keyboard", "ctrl", "middle", "dynamic"]) {
         });
       }
       const popup = await popupPromise;
+      expect(await page.evaluate(() => window.handled)).toEqual([]);
       await popup.waitForLoadState();
       expect(popup.url()).toBe("https://example.com/guide");
       await expect(page.locator("#notice")).toBeHidden();
