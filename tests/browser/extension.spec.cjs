@@ -4,6 +4,7 @@ const path = require("node:path");
 // These are fixtures, not Discord's current DOM or a signed-in Discord session.
 const fixture = `<!doctype html><html><body>
 <a id="external" href="https://example.com/guide" target="_blank"><span>External guide</span></a>
+<a id="pdf" href="https://example.com/downloads/guide.pdf">PDF</a>
 <a id="internal" href="/channels/1/2">Internal channel</a>
 <a id="download" href="https://example.com/opaque" download>Download attachment</a>
 <a id="cdn" href="https://cdn.discordapp.com/attachments/1/2/file.exe">CDN attachment</a>
@@ -106,16 +107,31 @@ for (const method of ["keyboard", "ctrl", "middle", "dynamic"]) {
   });
 }
 
-test("download, attachment, internal and existing dialog handlers remain reachable", async () => {
+test("file, attachment and dialog links bypass confirmation on both buttons", async () => {
   const { context, page } = await browserFixture();
   try {
     await page.goto("https://discord.com/channels/@me");
-    for (const id of ["download", "cdn", "file", "internal", "dialogLink"]) {
-      await page.locator(`#${id}`).click();
-      await expect(page.locator("#notice")).toBeVisible();
-      await page.locator("#notice").evaluate(el => { el.hidden = true; });
+    for (const id of ["pdf", "cdn", "file", "dialogLink", "download"]) {
+      const link = page.locator(`#${id}`);
+      await link.evaluate(a => { a.target = "_blank"; });
+      const href = await link.getAttribute("href");
+      for (const button of ["left", "middle"]) {
+        await link.click({ button });
+        expect(await page.evaluate(() => window.handled)).toEqual([]);
+        await expect(page.locator("#notice")).toBeHidden();
+        await expect.poll(() => context.pages().filter(p => p.url() === href).length).toBe(1);
+        await context.pages().find(p => p.url() === href).close();
+      }
     }
-    expect(await page.evaluate(() => window.handled)).toEqual(["download", "cdn", "file", "internal", "dialogLink"]);
+  } finally { await context.close(); }
+});
+
+test("internal channel navigation stays with Discord", async () => {
+  const { context, page } = await browserFixture();
+  try {
+    await page.goto("https://discord.com/channels/@me");
+    await page.locator("#internal").click();
+    expect(await page.evaluate(() => window.handled)).toEqual(["internal"]);
   } finally { await context.close(); }
 });
 

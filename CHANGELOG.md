@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4
+
+- Skip Discord confirmation for web links regardless of file type, download path, query string or surrounding media and dialog controls. Keep channel navigation in Discord.
+
 ## 0.1.3
 
 - Let Chrome open eligible middle-clicked links in a new tab without Discord's confirmation.

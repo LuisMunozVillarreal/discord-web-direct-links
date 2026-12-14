@@ -37,7 +37,7 @@ test("ordinary external link bypasses page click handlers without canceling nati
   assert.equal(anchor.href, "https://example.com/guide");
 });
 
-for (const href of ["/channels/123/456", "https://discord.com/channels/@me", "https://ptb.discord.com/channels/@me", "https://discord.gg/example", "https://support.discord.com/", "mailto:a@example.com", "javascript:void(0)", "data:text/plain,hello", "#message", "https://user:pass@example.com/"]) {
+for (const href of ["/channels/123/456", "https://discord.com/channels/@me", "https://ptb.discord.com/channels/@me", "mailto:a@example.com", "javascript:void(0)", "data:text/plain,hello", "#message", "https://user:pass@example.com/"]) {
   test(`leaves internal, non-web or credential-bearing URL alone: ${href}`, () => {
     const { anchor, activate } = setup(`<a href="${href}">Link</a>`);
     assert.deepEqual(activate(), { stopped: false, prevented: false });
@@ -64,6 +64,11 @@ test("ignores non-link targets and text-node targets safely", () => {
   assert.doesNotThrow(() => activate({ target: dom.window.document.createTextNode('text') }));
 });
 
+test("leaves disabled controls alone", () => {
+  const { activate } = setup('<a href="https://example.com/" aria-disabled="true">Disabled</a>');
+  assert.deepEqual(activate(), { stopped: false, prevented: false });
+});
+
 const downloadCases = [
   '<a href="https://example.com/file" download>Save</a>',
   '<a href="https://cdn.discordapp.com/attachments/1/2/file">File</a>',
@@ -77,13 +82,16 @@ const downloadCases = [
   '<a role="button" href="https://example.com/opaque">Save</a>',
   '<div role="dialog"><a href="https://example.com/opaque">Confirm</a></div>',
   '<a href="https://example.com/" aria-label="Download file">Save</a>',
-  '<a href="https://example.com/" aria-disabled="true">Disabled</a>'
+  '<a href="https://example.com/downloads/guide.pdf">PDF</a>',
+  '<a href="https://discord.gg/example">Invite</a>',
+  '<a href="https://support.discord.com/">Support</a>',
+  '<div class="video"><a href="http://example.com/movie.mp4">Movie</a></div>'
 ];
 for (const markup of downloadCases) {
-  test(`preserves download and dialog handlers: ${markup}`, () => {
+  test(`bypasses confirmation for web links: ${markup}`, () => {
     const { activate } = setup(markup);
-    assert.deepEqual(activate({ button: 1 }, "auxclick"), { stopped: false, prevented: false });
-    assert.deepEqual(activate(), { stopped: false, prevented: false });
+    assert.deepEqual(activate({ button: 1 }, "auxclick"), { stopped: true, prevented: false });
+    assert.deepEqual(activate(), { stopped: true, prevented: false });
   });
 }
 
